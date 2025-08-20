@@ -5,22 +5,28 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #f0f0f0;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #6a11cb, #2575fc);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 50px;
 }
 
 .container {
-    max-width: 400px;
-    margin: 50px auto;
     background: white;
+    width: 100%;
+    max-width: 450px;
     padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+    border-radius: 15px;
+    box-shadow: 0px 6px 20px rgba(0,0,0,0.2);
 }
 
 h1 {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
+    color: #333;
 }
 
 .input-area {
@@ -30,22 +36,56 @@ h1 {
 
 input {
     flex: 1;
-    padding: 10px;
+    padding: 12px;
     font-size: 16px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    outline: none;
+    transition: 0.3s;
 }
 
-button {
-    padding: 10px 15px;
-    font-size: 16px;
-    background: #28a745;
+input:focus {
+    border-color: #2575fc;
+}
+
+#addBtn {
+    background: #2575fc;
     color: white;
     border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    padding: 0 15px;
     cursor: pointer;
-    border-radius: 5px;
+    transition: 0.3s;
 }
 
-button:hover {
-    background: #218838;
+#addBtn:hover {
+    background: #1b5ed7;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.filters button {
+    background: #eee;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.filters button.active {
+    background: #2575fc;
+    color: white;
+}
+
+.filters button:hover {
+    background: #ccc;
 }
 
 ul {
@@ -54,17 +94,25 @@ ul {
 }
 
 li {
-    padding: 10px;
-    background: #eee;
+    padding: 12px;
+    background: #f9f9f9;
     margin-bottom: 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-radius: 5px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.3s;
+}
+
+li:hover {
+    background: #f1f1f1;
+    transform: translateY(-2px);
 }
 
 li.completed {
     text-decoration: line-through;
+    color: #666;
     background: #d4edda;
 }
 
@@ -73,10 +121,38 @@ li.completed {
     border: none;
     color: white;
     padding: 5px 10px;
-    border-radius: 5px;
+    border-radius: 8px;
     cursor: pointer;
+    font-size: 14px;
+    transition: background 0.3s;
 }
 
 .delete-btn:hover {
     background: darkred;
+}
+
+.completed {
+    text-decoration: line-through;
+    background-color: #d4edda !important;
+}
+
+.list-group-item {
+    transition: transform 0.2s ease;
+    cursor: pointer;
+}
+
+.list-group-item:hover {
+    transform: translateY(-2px);
+}
+
+.delete-btn {
+    border: none;
+    background: transparent;
+    color: red;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    color: darkred;
 }
